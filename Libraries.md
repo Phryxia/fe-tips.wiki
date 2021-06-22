@@ -85,7 +85,7 @@ import queryString from 'query-string'
 const queries = queryString.parse(location.search)
 
 queries.d = 4
-remove queries.b
+delete queries.b
 
 // location.search === 'a=1&c=3&d=4'
 location.search = queryString.stringify(queries)
