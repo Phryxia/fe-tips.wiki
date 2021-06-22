@@ -29,6 +29,12 @@ const $dom = document.getElementById('babo')
 $dom.className = classNames('container', 'babo', { active: isActive, highlighted: isHighlighted })
 ```
 
+# [css-modules](https://github.com/css-modules/css-modules)
+
+CSS를 모듈화하여 서로 격리시키는 플러그인. 클래스명 충돌같은 귀찮은 문제를 해결해준다.
+
+Webpack, Angular, React 등을 위한 구현체가 있다. 엔드유저가 직접 사용하기보단 기존의 툴이나 프레임워크에서 기능으로 제공하는 경우가 많다. (가령 Next.js에서는 `*.module.css` 형식의 파일을 CSS 모듈로 간주하여 처리한다)
+
 # [React](https://reactjs.org/)
 
 2020년 기준 FE 개발에서 가장 널리 사용하는 라이브러리. 그 자체로는 라이브러리지만 일반적으로는 Webpack, Babel 등의 도구와 결합해서 편리하게 개발한다.
