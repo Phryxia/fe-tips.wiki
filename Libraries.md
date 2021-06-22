@@ -1,0 +1,92 @@
+# 개요
+
+프론트엔드 개발을 할 때 사용할 수 있는 라이브러리나 프레임워크를 간단히 정리한 페이지.
+
+# [Classnames](https://github.com/JedWatson/classnames)
+
+CSS 클래스를 js에서 제어할 때, 매번 문자열 연결을 안해줘도 되도록 편리한 문자열 유틸. 개발을 하다보면, 특정 조건을 만족할 때 CSS 클래스를 추가하여 하이라이팅을 하는 등의 작업을 많이 하게 되는데, 이 라이브러리를 쓰면 코드가 정말 깔끔해진다.
+
+- css-module을 위한 대응(`cx`)도 제공
+
+Before
+
+```js
+const $dom = document.getElementById('babo')
+
+let classNames = ['container', 'babo']
+if (isActive) classNames.push('active')
+if (isHighlighted) classNames.push('highlighted')
+
+$dom.className = classNames.join(' ')
+```
+
+After
+
+```js
+import classNames from 'classnames'
+
+const $dom = document.getElementById('babo')
+$dom.className = classNames('container', 'babo', { active: isActive, highlighted: isHighlighted })
+```
+
+# [React](https://reactjs.org/)
+
+2020년 기준 FE 개발에서 가장 널리 사용하는 라이브러리. 그 자체로는 라이브러리지만 일반적으로는 Webpack, Babel 등의 도구와 결합해서 편리하게 개발한다.
+
+- 단일 페이지 어플리케이션(SPA) 개발에 적합
+- 컴포넌트 프로그래밍 패러다임
+- JSX라는 강력한 문법적 설탕을 제공
+- 가상 DOM 개념의 도입으로 최적화 제공
+
+React를 맛보기로 보여주면 대충 다음과 같다. 버튼을 누르면 이름 표시를 토글한다.
+
+```jsx
+import { useState } from 'react'
+
+const myName = 'phryxia'
+
+function NameHolder({ name }) {
+  return <span>{name}</span>
+}
+
+function App() {
+  const [isNameShown, setIsNameShown] = useState(false)
+
+  function handleButtonClick() {
+    setIsNameShown(!isNameShown)
+  }
+
+  return (
+    <>
+      <h1>Hello World!</h1>
+      {isNameShown && <NameHolder name={myName} />}
+      <button onClick={handleButtonClick}>Click Me!</button>
+    </>
+  )
+}
+```
+
+# [Next.js](https://nextjs.org/)
+
+React 기반의 서버사이드렌더링(SSR) 전문 프레임워크.
+
+- [Isomorphic Javascript](https://en.wikipedia.org/wiki/Isomorphic_JavaScript)를 실현
+- 정적/동적 페이지 기반 랜딩
+- 자체 라우팅 모듈(`next/link`) 제공
+
+# [query-string](https://github.com/sindresorhus/query-string#readme)
+
+URI 파라미터에 접근하고 조작하는 것을 매우 쉽게 도와주는 라이브러리. URI로 뭔가를 받아서 처리해야 할 때 필수다.
+
+```js
+import queryString from 'query-string'
+
+// location.search === 'a=1&b=2&c=3'
+const queries = queryString.parse(location.search)
+
+queries.d = 4
+remove queries.b
+
+// location.search === 'a=1&c=3&d=4'
+location.search = queryString.stringify(queries)
+```
