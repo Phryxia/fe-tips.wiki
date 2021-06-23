@@ -31,3 +31,27 @@
   fallback: false,
 }
 ```
+
+# 서버사이드 코드에서 프로젝트 내의 파일에 접근할 때
+
+마크다운 기반의 정적 블로그를 만든다던가, 특정 json 파일을 빌드 타임에 불러와야 하는 등의 작업을 할 때 주의사항이 있다.
+
+기본적으로 Next.js는 node.js 기반이므로, node.js가 제공하는 `fs` 따위의 모듈을 쓰면 된다.
+
+이때 필연적으로 소스코드 경로를 참조하게 되는데, 습관적으로 `__dirname`을 쓰면 문제가 생긴다.
+
+```tsx
+import path from 'path'
+import { readdir } from 'fs/promises'
+
+const path = path.join(__dirname, 'babo')
+const result = readdir(path)
+```
+
+위처럼 코드를 작성해서 실행해보면 그런 경로가 없다고 나올 것이다.
+
+이는 Next.js가 코드를 번들링한 뒤 .next라는 폴더 안에 빌드 결과물을 옮기기 때문이다.
+
+`__dirname`은 빌드된 소스코드의 위치를 의미하게 되므로, 빌드되기 전의 경로를 생각한 개발자의 의도와 맞지 않는다.
+
+해결책은 간단한데, `process.cwd()`를 쓰면 된다. Next.js 서버도 결국 node.js 기반으로 돌고, 프로젝트의 루트에서 실행하기 때문이다.
