@@ -92,6 +92,10 @@ React 기반의 서버사이드렌더링(SSR) 전문 프레임워크.
 - 정적/동적 페이지 기반 랜딩
 - 자체 라우팅 모듈(`next/link`) 제공
 
+# [markdonw-it](https://github.com/markdown-it/markdown-it)
+
+마크다운 형식의 문자열을 HTML로 렌더링 해주는 라이브러리.
+
 # [query-string](https://github.com/sindresorhus/query-string#readme)
 
 URI 파라미터에 접근하고 조작하는 것을 매우 쉽게 도와주는 라이브러리. URI로 뭔가를 받아서 처리해야 할 때 필수다.
